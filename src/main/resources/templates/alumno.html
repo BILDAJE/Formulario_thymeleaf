@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Alta de alumnos</title>
+</head>
+<body>
+
+    <h1>Alta de alumnos</h1>
+    <p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
+    <form th:action="@{/alumnos/guardar}" th:object="${alumno}" method="post">
+
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" th:field="*{nombre}" required>
+        <br><br>
+
+        <label for="primerApellido">Primer apellido:</label>
+        <input type="text" id="primerApellido" th:field="*{primerApellido}" required>
+        <br><br>
+
+        <label for="segundoApellido">Segundo apellido:</label>
+        <input type="text" id="segundoApellido" th:field="*{segundoApellido}" required>
+        <br><br>
+
+        <label for="fechaNacimiento">Fecha de nacimiento:</label>
+        <input type="datetime-local" id="fechaNacimiento" th:field="*{fechaNacimiento}" required>
+        <br><br>
+
+        <label for="documentoIdentidad">DNI / NIE:</label>
+        <input type="text" id="documentoIdentidad" th:field="*{documentoIdentidad}" required>
+        <br><br>
+
+        <button type="submit">Guardar alumno</button>
+
+    </form>
+
+</body>
+</html>
